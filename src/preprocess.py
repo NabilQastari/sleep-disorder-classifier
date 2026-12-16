@@ -10,6 +10,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 TARGET_COL = "Sleep Disorder"
 CLASS_ORDER = ["None", "Insomnia", "Sleep Apnea"]
+LABEL_TO_ID = {label: idx for idx, label in enumerate(CLASS_ORDER)}
+ID_TO_LABEL = {idx: label for idx, label in enumerate(CLASS_ORDER)}
 
 NUMERIC_FEATURES = [
     "Age",
@@ -58,11 +60,15 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
     return cleaned
 
 
-def split_features_target(df_clean: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
-    """Separate feature matrix X and target vector y."""
+def split_features_target(
+    df_clean: pd.DataFrame, encode_target: bool = True
+) -> Tuple[pd.DataFrame, pd.Series]:
+    """Separate feature matrix X and target vector y (encoded to 0..N-1 by default)."""
     feature_cols = NUMERIC_FEATURES + CATEGORICAL_FEATURES
     X = df_clean[feature_cols].copy()
     y = df_clean[TARGET_COL].copy()
+    if encode_target:
+        y = y.map(LABEL_TO_ID).astype(int)
     return X, y
 
 

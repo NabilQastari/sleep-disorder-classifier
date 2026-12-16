@@ -9,101 +9,154 @@
     "Insomnia": 77
   },
   "tuning_enabled": false,
-  "best_model": "SVM (RBF)",
+  "best_model": "Random Forest",
   "summary": [
     {
       "Model": "Logistic Regression",
-      "CV Accuracy Mean": 0.8962,
-      "CV Accuracy Std": 0.0276,
-      "CV F1-Macro Mean": 0.8731,
-      "Test Accuracy": 0.9467,
-      "Macro Precision": 0.9217,
-      "Macro Recall": 0.9258,
-      "Macro F1": 0.92,
-      "Weighted F1": 0.9464,
-      "ROC-AUC (OvR)": 0.9856
+      "CV Accuracy Mean": 0.9063,
+      "CV Accuracy Std": 0.0135,
+      "CV F1-Macro Mean": 0.8893,
+      "Test Accuracy": 0.8933,
+      "Macro Precision": 0.8683,
+      "Macro Recall": 0.8822,
+      "Macro F1": 0.8663,
+      "Weighted F1": 0.8986,
+      "ROC-AUC (OvR)": 0.949
     },
     {
       "Model": "Random Forest",
-      "CV Accuracy Mean": 0.8762,
-      "CV Accuracy Std": 0.0228,
-      "CV F1-Macro Mean": 0.8483,
-      "Test Accuracy": 0.9467,
-      "Macro Precision": 0.9163,
-      "Macro Recall": 0.9271,
-      "Macro F1": 0.9214,
-      "Weighted F1": 0.9472,
-      "ROC-AUC (OvR)": 0.9917
+      "CV Accuracy Mean": 0.8897,
+      "CV Accuracy Std": 0.0307,
+      "CV F1-Macro Mean": 0.863,
+      "Test Accuracy": 0.9333,
+      "Macro Precision": 0.9042,
+      "Macro Recall": 0.9049,
+      "Macro F1": 0.9009,
+      "Weighted F1": 0.9342,
+      "ROC-AUC (OvR)": 0.9405
     },
     {
       "Model": "SVM (RBF)",
-      "CV Accuracy Mean": 0.8929,
-      "CV Accuracy Std": 0.0206,
-      "CV F1-Macro Mean": 0.8646,
-      "Test Accuracy": 0.9733,
-      "Macro Precision": 0.963,
-      "Macro Recall": 0.9556,
-      "Macro F1": 0.9566,
-      "Weighted F1": 0.9732,
-      "ROC-AUC (OvR)": 0.9949
+      "CV Accuracy Mean": 0.8997,
+      "CV Accuracy Std": 0.0146,
+      "CV F1-Macro Mean": 0.8769,
+      "Test Accuracy": 0.9067,
+      "Macro Precision": 0.877,
+      "Macro Recall": 0.8751,
+      "Macro F1": 0.8675,
+      "Weighted F1": 0.909,
+      "ROC-AUC (OvR)": 0.9575
     },
     {
       "Model": "MLP Neural Network",
-      "CV Accuracy Mean": 0.8525,
-      "CV Accuracy Std": 0.0568,
-      "CV F1-Macro Mean": 0.8256,
-      "Test Accuracy": 0.92,
-      "Macro Precision": 0.9084,
-      "Macro Recall": 0.8841,
-      "Macro F1": 0.8955,
-      "Weighted F1": 0.9188,
-      "ROC-AUC (OvR)": 0.992
+      "CV Accuracy Mean": 0.8563,
+      "CV Accuracy Std": 0.0399,
+      "CV F1-Macro Mean": 0.8294,
+      "Test Accuracy": 0.88,
+      "Macro Precision": 0.842,
+      "Macro Recall": 0.8481,
+      "Macro F1": 0.8437,
+      "Weighted F1": 0.8819,
+      "ROC-AUC (OvR)": 0.9045
     }
   ],
   "top_features_rf": [
     {
+      "Feature": "BMI Category_Normal",
+      "Importance": 0.14469574807997657
+    },
+    {
       "Feature": "Systolic_BP",
-      "Importance": 0.12719001825077872
+      "Importance": 0.13967750314355898
     },
     {
       "Feature": "Diastolic_BP",
-      "Importance": 0.12474109295137209
-    },
-    {
-      "Feature": "BMI Category_Overweight",
-      "Importance": 0.1205308626263821
-    },
-    {
-      "Feature": "BMI Category_Normal",
-      "Importance": 0.12034325744611704
-    },
-    {
-      "Feature": "Sleep Duration",
-      "Importance": 0.10079631694229221
+      "Importance": 0.11374997205840208
     },
     {
       "Feature": "Age",
-      "Importance": 0.08792565492598191
+      "Importance": 0.09596307323831048
+    },
+    {
+      "Feature": "Sleep Duration",
+      "Importance": 0.09471830911496004
+    },
+    {
+      "Feature": "BMI Category_Overweight",
+      "Importance": 0.0759164257136978
     },
     {
       "Feature": "Physical Activity Level",
-      "Importance": 0.06261165790550179
+      "Importance": 0.05710584635423024
     },
     {
       "Feature": "Occupation_Nurse",
-      "Importance": 0.04946816928202779
-    },
-    {
-      "Feature": "Heart Rate",
-      "Importance": 0.045061678037896874
+      "Importance": 0.055054929907483986
     },
     {
       "Feature": "Daily Steps",
-      "Importance": 0.04304272643922885
+      "Importance": 0.042901748569392
+    },
+    {
+      "Feature": "Heart Rate",
+      "Importance": 0.04084998761183405
     }
   ],
   "detailed_reports": {
     "Logistic Regression": {
+      "best_params": {},
+      "classification_report": {
+        "None": {
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.9523809523809523,
+          "support": 44.0
+        },
+        "Insomnia": {
+          "precision": 0.9230769230769231,
+          "recall": 0.8,
+          "f1-score": 0.8571428571428571,
+          "support": 15.0
+        },
+        "Sleep Apnea": {
+          "precision": 0.6818181818181818,
+          "recall": 0.9375,
+          "f1-score": 0.7894736842105263,
+          "support": 16.0
+        },
+        "accuracy": 0.8933333333333333,
+        "macro avg": {
+          "precision": 0.8682983682983684,
+          "recall": 0.8821969696969697,
+          "f1-score": 0.8663324979114453,
+          "support": 75.0
+        },
+        "weighted avg": {
+          "precision": 0.9167365967365968,
+          "recall": 0.8933333333333333,
+          "f1-score": 0.8985797827903091,
+          "support": 75.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          4
+        ],
+        [
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          1,
+          15
+        ]
+      ]
+    },
+    "Random Forest": {
       "best_params": {},
       "classification_report": {
         "None": {
@@ -119,88 +172,35 @@
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.8421052631578947,
-          "recall": 1.0,
-          "f1-score": 0.9142857142857143,
+          "precision": 0.7894736842105263,
+          "recall": 0.9375,
+          "f1-score": 0.8571428571428571,
           "support": 16.0
         },
-        "accuracy": 0.9466666666666667,
+        "accuracy": 0.9333333333333333,
         "macro avg": {
-          "precision": 0.921727395411606,
-          "recall": 0.9257575757575758,
-          "f1-score": 0.9199781061850026,
+          "precision": 0.9041835357624831,
+          "recall": 0.9049242424242424,
+          "f1-score": 0.9009304871373837,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.9509311740890689,
-          "recall": 0.9466666666666667,
-          "f1-score": 0.9463995621237001,
+          "precision": 0.9397031039136302,
+          "recall": 0.9333333333333333,
+          "f1-score": 0.9342090859332237,
           "support": 75.0
         }
       },
       "confusion_matrix": [
         [
           43,
-          1,
-          0
+          0,
+          1
         ],
         [
           0,
           12,
           3
-        ],
-        [
-          0,
-          0,
-          16
-        ]
-      ]
-    },
-    "Random Forest": {
-      "best_params": {},
-      "classification_report": {
-        "None": {
-          "precision": 1.0,
-          "recall": 0.9772727272727273,
-          "f1-score": 0.9885057471264368,
-          "support": 44.0
-        },
-        "Insomnia": {
-          "precision": 0.8666666666666667,
-          "recall": 0.8666666666666667,
-          "f1-score": 0.8666666666666667,
-          "support": 15.0
-        },
-        "Sleep Apnea": {
-          "precision": 0.8823529411764706,
-          "recall": 0.9375,
-          "f1-score": 0.9090909090909091,
-          "support": 16.0
-        },
-        "accuracy": 0.9466666666666667,
-        "macro avg": {
-          "precision": 0.9163398692810457,
-          "recall": 0.9271464646464646,
-          "f1-score": 0.9214211076280042,
-          "support": 75.0
-        },
-        "weighted avg": {
-          "precision": 0.9482352941176472,
-          "recall": 0.9466666666666667,
-          "f1-score": 0.9471960989202368,
-          "support": 75.0
-        }
-      },
-      "confusion_matrix": [
-        [
-          43,
-          1,
-          0
-        ],
-        [
-          0,
-          13,
-          2
         ],
         [
           0,
@@ -214,51 +214,51 @@
       "classification_report": {
         "None": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1-score": 1.0,
+          "recall": 0.9545454545454546,
+          "f1-score": 0.9767441860465116,
           "support": 44.0
         },
         "Insomnia": {
-          "precision": 1.0,
-          "recall": 0.8666666666666667,
-          "f1-score": 0.9285714285714286,
+          "precision": 0.9166666666666666,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.8148148148148148,
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.8888888888888888,
-          "recall": 1.0,
-          "f1-score": 0.9411764705882353,
+          "precision": 0.7142857142857143,
+          "recall": 0.9375,
+          "f1-score": 0.8108108108108109,
           "support": 16.0
         },
-        "accuracy": 0.9733333333333334,
+        "accuracy": 0.9066666666666666,
         "macro avg": {
-          "precision": 0.9629629629629629,
-          "recall": 0.9555555555555556,
-          "f1-score": 0.9565826330532213,
+          "precision": 0.876984126984127,
+          "recall": 0.8751262626262627,
+          "f1-score": 0.8674566038907124,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.9762962962962963,
-          "recall": 0.9733333333333334,
-          "f1-score": 0.9731652661064426,
+          "precision": 0.9223809523809524,
+          "recall": 0.9066666666666666,
+          "f1-score": 0.9089591917498894,
           "support": 75.0
         }
       },
       "confusion_matrix": [
         [
-          44,
+          42,
           0,
-          0
-        ],
-        [
-          0,
-          13,
           2
         ],
         [
           0,
+          11,
+          4
+        ],
+        [
           0,
-          16
+          1,
+          15
         ]
       ]
     },
@@ -266,42 +266,42 @@
       "best_params": {},
       "classification_report": {
         "None": {
-          "precision": 0.9347826086956522,
-          "recall": 0.9772727272727273,
-          "f1-score": 0.9555555555555556,
+          "precision": 0.9534883720930233,
+          "recall": 0.9318181818181818,
+          "f1-score": 0.9425287356321839,
           "support": 44.0
         },
         "Insomnia": {
-          "precision": 0.8571428571428571,
+          "precision": 0.7058823529411765,
           "recall": 0.8,
-          "f1-score": 0.8275862068965517,
+          "f1-score": 0.75,
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.9333333333333333,
-          "recall": 0.875,
-          "f1-score": 0.9032258064516129,
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1-score": 0.8387096774193549,
           "support": 16.0
         },
-        "accuracy": 0.92,
+        "accuracy": 0.88,
         "macro avg": {
-          "precision": 0.9084195997239476,
-          "recall": 0.8840909090909091,
-          "f1-score": 0.8954558563012401,
+          "precision": 0.8420124639002888,
+          "recall": 0.8481060606060606,
+          "f1-score": 0.8437461376838463,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.9189454796411318,
-          "recall": 0.92,
-          "f1-score": 0.9187980060149137,
+          "precision": 0.8854452044383644,
+          "recall": 0.88,
+          "f1-score": 0.881874922753677,
           "support": 75.0
         }
       },
       "confusion_matrix": [
         [
-          43,
-          1,
-          0
+          41,
+          2,
+          1
         ],
         [
           2,
@@ -309,9 +309,9 @@
           1
         ],
         [
-          1,
-          1,
-          14
+          0,
+          3,
+          13
         ]
       ]
     }

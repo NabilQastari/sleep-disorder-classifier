@@ -8,15 +8,22 @@ from pathlib import Path
 from typing import Any, Dict
 
 import joblib
+import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.preprocess import CATEGORICAL_FEATURES, NUMERIC_FEATURES
+from src.preprocess import CATEGORICAL_FEATURES, ID_TO_LABEL, NUMERIC_FEATURES
 
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "outputs" / "best_model.joblib"
+
+
+def _decode_label(raw_label: Any) -> str:
+    if isinstance(raw_label, (int, np.integer)):
+        return ID_TO_LABEL.get(int(raw_label), str(raw_label))
+    return str(raw_label)
 
 
 def predict_patient(
@@ -42,10 +49,10 @@ def predict_patient(
     input_df = pd.DataFrame([{col: row[col] for col in ordered_cols}])
 
     model = joblib.load(model_path)
-    prediction = str(model.predict(input_df)[0])
+    prediction = _decode_label(model.predict(input_df)[0])
     probs = model.predict_proba(input_df)[0]
     prob_map = {
-        str(cls): round(float(prob) * 100.0, 2)
+        _decode_label(cls): round(float(prob) * 100.0, 2)
         for cls, prob in zip(model.classes_, probs)
     }
 

@@ -30,10 +30,10 @@ Early screening of sleep disorders often relies on clinical polysomnography, whi
 
 | Model | CV Accuracy (5-Fold) | Test Accuracy | Macro F1 | ROC-AUC (OvR) |
 | :--- | :---: | :---: | :---: | :---: |
-| **SVM (RBF)** | 0.8929 ± 0.0206 | **0.9733** | **0.9566** | **0.9949** |
-| **Random Forest** | 0.8762 ± 0.0228 | 0.9467 | 0.9214 | 0.9917 |
-| **Logistic Regression** | **0.8962 ± 0.0276** | 0.9467 | 0.9200 | 0.9856 |
-| **MLP Neural Network** | 0.8525 ± 0.0568 | 0.9200 | 0.8955 | 0.9920 |
+| **Random Forest** | 0.8897 ± 0.0307 | **0.9333** | **0.9009** | 0.9405 |
+| **SVM (RBF)** | 0.8997 ± 0.0146 | 0.9067 | 0.8675 | **0.9575** |
+| **Logistic Regression** | **0.9063 ± 0.0135** | 0.8933 | 0.8663 | 0.9490 |
+| **MLP Neural Network** | 0.8563 ± 0.0399 | 0.8800 | 0.8437 | 0.9045 |
 
 ## Repository Structure
 

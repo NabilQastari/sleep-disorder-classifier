@@ -33,6 +33,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.models import PARAM_GRIDS, build_model_pipelines
 from src.preprocess import (
     CLASS_ORDER,
+    LABEL_TO_ID,
     NUMERIC_FEATURES,
     clean_dataset,
     get_train_test_split,
@@ -414,7 +415,8 @@ def run_pipeline(
 
     pipelines = build_model_pipelines(random_state=42)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    labels = [c for c in CLASS_ORDER if c in y.unique()]
+    label_names = [c for c in CLASS_ORDER if LABEL_TO_ID[c] in set(y.unique())]
+    label_ids = [LABEL_TO_ID[c] for c in label_names]
 
     rows: List[Dict[str, Any]] = []
     confusion_matrices: Dict[str, np.ndarray] = {}
@@ -452,8 +454,8 @@ def run_pipeline(
         y_pred = fitted_pipe.predict(X_test)
         y_proba = fitted_pipe.predict_proba(X_test)
         pipe_classes = list(fitted_pipe.classes_)
-        # Align probability columns to labels order for roc_auc_score
-        col_indices = [pipe_classes.index(c) for c in labels]
+        # Align probability columns to label_ids order for roc_auc_score
+        col_indices = [pipe_classes.index(c) for c in label_ids]
         y_proba_aligned = y_proba[:, col_indices]
 
         acc = accuracy_score(y_test, y_pred)
@@ -462,18 +464,23 @@ def run_pipeline(
         f1_macro = f1_score(y_test, y_pred, average="macro", zero_division=0)
         f1_weighted = f1_score(y_test, y_pred, average="weighted", zero_division=0)
         roc_auc = roc_auc_score(
-            pd.get_dummies(y_test)[labels].values,
+            pd.get_dummies(y_test)[label_ids].values,
             y_proba_aligned,
             average="macro",
             multi_class="ovr",
         )
 
-        cm = confusion_matrix(y_test, y_pred, labels=labels)
+        cm = confusion_matrix(y_test, y_pred, labels=label_ids)
         confusion_matrices[name] = cm
         detailed_reports[name] = {
             "best_params": best_params,
             "classification_report": classification_report(
-                y_test, y_pred, labels=labels, output_dict=True, zero_division=0
+                y_test,
+                y_pred,
+                labels=label_ids,
+                target_names=label_names,
+                output_dict=True,
+                zero_division=0,
             ),
             "confusion_matrix": cm.tolist(),
         }
@@ -508,7 +515,7 @@ def run_pipeline(
 
     summary_df.to_csv(output_dir / "metrics_summary.csv", index=False)
     plot_model_comparison(summary_df, output_dir)
-    plot_confusion_matrices(confusion_matrices, labels, output_dir)
+    plot_confusion_matrices(confusion_matrices, label_names, output_dir)
 
     top_features = []
     if rf_pipe_for_fi is not None:
