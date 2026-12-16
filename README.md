@@ -8,31 +8,57 @@ Early screening of sleep disorders often relies on clinical polysomnography, whi
 
 ## Dataset
 
-- **Source:** Sleep Health and Lifestyle Dataset (Public Benchmark)
-- **Target Classes:** `None`, `Insomnia`, `Sleep Apnea`
+- **Source:** Sleep Health and Lifestyle Dataset (`data/Sleep_health_and_lifestyle_dataset.csv`, 374 records, 13 columns)
+- **Target Classes:** `None` (219), `Sleep Apnea` (78), `Insomnia` (77)
 - **Key Features:**
   - Demographic: `Age`, `Gender`, `Occupation`
   - Lifestyle: `Sleep Duration`, `Quality of Sleep`, `Physical Activity Level`, `Stress Level`, `Daily Steps`
-  - Physiological: `BMI Category`, `Blood Pressure` (split into Systolic & Diastolic), `Heart Rate`
+  - Physiological: `BMI Category` (`Normal Weight` normalized into `Normal`), `Blood Pressure` (parsed into `Systolic_BP` & `Diastolic_BP`), `Heart Rate`
 
 ## Modeling Pipeline
 
-1. **Data Cleaning & Feature Engineering:** Duplicate audit, missing-label normalization (`None`), blood pressure parsing (`Systolic` / `Diastolic`), categorical encoding, and feature scaling (`StandardScaler`).
-2. **Model Benchmarking & Testing:**
+1. **Data Cleaning & Feature Engineering:** Drop identifier (`Person ID`), preserve literal `"None"` target labels, normalize `BMI Category`, split `Blood Pressure` into `Systolic_BP` and `Diastolic_BP`.
+2. **Leakage-Free Preprocessing:** Stratified 80/20 train-test split + `ColumnTransformer` (`StandardScaler` for numeric features, `OneHotEncoder` for categorical features).
+3. **Model Benchmarking & Testing:**
    - Logistic Regression (baseline linear model)
    - Random Forest Classifier (tree ensemble + feature importance)
-   - Support Vector Machine (SVM)
+   - Support Vector Machine (`SVC` with RBF kernel)
    - Multi-Layer Perceptron (`MLPClassifier` neural network benchmark)
-3. **Evaluation Metrics:** Accuracy, Macro/Weighted Precision, Recall, F1-Score, ROC-AUC, Stratified Cross-Validation, and Confusion Matrix analysis.
+4. **Evaluation Metrics:** 5-Fold Stratified Cross-Validation, Test Accuracy, Macro Precision/Recall/F1, Weighted F1, ROC-AUC (OvR), Confusion Matrix, and Feature Importance.
+
+## Baseline Results (80/20 Stratified Split)
+
+| Model | CV Accuracy (5-Fold) | Test Accuracy | Macro F1 | ROC-AUC (OvR) |
+| :--- | :---: | :---: | :---: | :---: |
+| **SVM (RBF)** | 0.8929 ± 0.0206 | **0.9733** | **0.9566** | **0.9949** |
+| **Random Forest** | 0.8762 ± 0.0228 | 0.9467 | 0.9214 | 0.9917 |
+| **Logistic Regression** | **0.8962 ± 0.0276** | 0.9467 | 0.9200 | 0.9856 |
+| **MLP Neural Network** | 0.8525 ± 0.0568 | 0.9200 | 0.8955 | 0.9920 |
 
 ## Repository Structure
 
 ```text
 sleep-disorder-classifier/
-├── data/          # Public dataset files (CSV)
-├── notebooks/     # Exploratory analysis and interactive experiments
-├── src/           # Modular preprocessing, training, evaluation, and inference scripts
-├── outputs/       # Saved charts, confusion matrices, and evaluation summaries
+├── data/
+│   └── Sleep_health_and_lifestyle_dataset.csv
+├── notebooks/
+│   └── 01_eda_and_modeling.ipynb
+├── outputs/
+│   ├── best_model.joblib
+│   ├── confusion_matrices.png
+│   ├── eda_class_and_features.png
+│   ├── eda_correlation_heatmap.png
+│   ├── feature_importance.png
+│   ├── metrics_summary.csv
+│   ├── metrics_summary.json
+│   ├── model_comparison.png
+│   └── pipeline_flowchart.png
+├── src/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── predict.py
+│   ├── preprocess.py
+│   └── train_and_evaluate.py
 ├── requirements.txt
 └── README.md
 ```
@@ -41,4 +67,13 @@ sleep-disorder-classifier/
 
 ```bash
 pip install -r requirements.txt
+
+# Run baseline training, evaluation, and chart export
+python src/train_and_evaluate.py
+
+# Run full GridSearchCV hyperparameter tuning + 5-Fold CV (for testing machine)
+python src/train_and_evaluate.py --tune
+
+# Run single-patient screening demo
+python src/predict.py
 ```

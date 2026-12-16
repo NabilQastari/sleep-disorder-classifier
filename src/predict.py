@@ -1,0 +1,90 @@
+"""Inference helper for single-patient sleep disorder screening demo."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict
+
+import joblib
+import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.preprocess import CATEGORICAL_FEATURES, NUMERIC_FEATURES
+
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "outputs" / "best_model.joblib"
+
+
+def predict_patient(
+    patient_profile: Dict[str, Any],
+    model_path: Path = DEFAULT_MODEL_PATH,
+) -> Dict[str, Any]:
+    """Predict sleep disorder class and class probabilities for one patient profile."""
+    if not model_path.exists():
+        raise FileNotFoundError(
+            f"Trained model not found at {model_path}. Run src/train_and_evaluate.py first."
+        )
+
+    row = dict(patient_profile)
+    if "Blood Pressure" in row and ("Systolic_BP" not in row or "Diastolic_BP" not in row):
+        s_bp, d_bp = str(row.pop("Blood Pressure")).split("/")
+        row["Systolic_BP"] = float(s_bp)
+        row["Diastolic_BP"] = float(d_bp)
+
+    if row.get("BMI Category") == "Normal Weight":
+        row["BMI Category"] = "Normal"
+
+    ordered_cols = NUMERIC_FEATURES + CATEGORICAL_FEATURES
+    input_df = pd.DataFrame([{col: row[col] for col in ordered_cols}])
+
+    model = joblib.load(model_path)
+    prediction = str(model.predict(input_df)[0])
+    probs = model.predict_proba(input_df)[0]
+    prob_map = {
+        str(cls): round(float(prob) * 100.0, 2)
+        for cls, prob in zip(model.classes_, probs)
+    }
+
+    return {
+        "predicted_class": prediction,
+        "probabilities_pct": prob_map,
+    }
+
+
+if __name__ == "__main__":
+    sample_patients = [
+        {
+            "Gender": "Male",
+            "Age": 30,
+            "Occupation": "Software Engineer",
+            "Sleep Duration": 7.6,
+            "Quality of Sleep": 8,
+            "Physical Activity Level": 65,
+            "Stress Level": 4,
+            "BMI Category": "Normal",
+            "Blood Pressure": "120/80",
+            "Heart Rate": 68,
+            "Daily Steps": 8500,
+        },
+        {
+            "Gender": "Female",
+            "Age": 45,
+            "Occupation": "Nurse",
+            "Sleep Duration": 5.9,
+            "Quality of Sleep": 5,
+            "Physical Activity Level": 40,
+            "Stress Level": 8,
+            "BMI Category": "Overweight",
+            "Blood Pressure": "140/92",
+            "Heart Rate": 82,
+            "Daily Steps": 4800,
+        },
+    ]
+
+    for idx, sample in enumerate(sample_patients, start=1):
+        result = predict_patient(sample)
+        print(f"Sample Patient {idx}: {json.dumps(result, indent=2)}")
