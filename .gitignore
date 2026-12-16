@@ -21,6 +21,10 @@ desktop.ini
 ~$*
 *.tmp
 
+# Ignore local report drafts and archives
+*.docx
+*.zip
+
 # Local secrets / credentials
 .env
 *.pem
