@@ -510,13 +510,20 @@ def render_screening_tab(schema: Dict[str, Any]) -> None:
         )
         l1, l2 = st.columns(2)
         with l1:
-            st.slider(
+            sleep_val = st.slider(
                 "Sleep Duration (jam/malam)",
                 min_value=float(bounds["Sleep Duration"]["min"]),
                 max_value=float(bounds["Sleep Duration"]["max"]),
                 step=0.1,
+                format="%.1f jam",
                 key=FIELD_KEYS["Sleep Duration"],
             )
+            sleep_hours = int(sleep_val)
+            sleep_minutes = int(round((sleep_val - sleep_hours) * 60))
+            if sleep_minutes == 60:
+                sleep_hours += 1
+                sleep_minutes = 0
+            st.caption(f"≈ {sleep_hours} jam {sleep_minutes} menit")
             st.slider(
                 "Physical Activity Level (menit/hari)",
                 min_value=int(bounds["Physical Activity Level"]["min"]),
