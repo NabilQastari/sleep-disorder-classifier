@@ -21,7 +21,8 @@ desktop.ini
 ~$*
 *.tmp
 
-# Ignore local report drafts and archives
+# Ignore local report drafts, misc materials, and archives
+misc/
 *.docx
 *.zip
 
