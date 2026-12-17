@@ -1,9 +1,10 @@
-"""End-to-end training, evaluation, visualization, and flowchart generation."""
+"""End-to-end training, tuning, ablation, duplicate-audit, and visualization pipeline."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
@@ -24,7 +25,12 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_validate
+from sklearn.model_selection import (
+    GridSearchCV,
+    RepeatedStratifiedKFold,
+    StratifiedKFold,
+    cross_validate,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -32,6 +38,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.models import PARAM_GRIDS, build_model_pipelines
 from src.preprocess import (
+    CATEGORICAL_FEATURES,
     CLASS_ORDER,
     LABEL_TO_ID,
     NUMERIC_FEATURES,
@@ -159,9 +166,9 @@ def generate_eda_plots(df_clean: pd.DataFrame, output_dir: Path) -> None:
 
 def generate_flowchart(output_dir: Path) -> None:
     """Generate a clean pipeline flowchart diagram for reporting and slides."""
-    fig, ax = plt.subplots(figsize=(11, 8.5))
+    fig, ax = plt.subplots(figsize=(11.5, 8.8))
     ax.set_xlim(0, 10)
-    ax.set_ylim(-0.25, 12.0)
+    ax.set_ylim(-0.25, 12.1)
     ax.axis("off")
 
     def draw_box(x, y, w, h, title, body, facecolor="#EAF2F8", edgecolor="#2C5F8A"):
@@ -177,21 +184,21 @@ def generate_flowchart(output_dir: Path) -> None:
         ax.add_patch(box)
         ax.text(
             x + w / 2,
-            y + h * 0.66,
+            y + h * 0.67,
             title,
             ha="center",
             va="center",
-            fontsize=11,
+            fontsize=10.8,
             fontweight="bold",
             color="#102A43",
         )
         ax.text(
             x + w / 2,
-            y + h * 0.30,
+            y + h * 0.28,
             body,
             ha="center",
             va="center",
-            fontsize=9.2,
+            fontsize=9.0,
             color="#243B53",
         )
 
@@ -205,7 +212,7 @@ def generate_flowchart(output_dir: Path) -> None:
 
     ax.text(
         5.0,
-        11.45,
+        11.55,
         "Flowchart Pipeline Model — Sleep Disorder Classifier",
         ha="center",
         va="center",
@@ -216,71 +223,71 @@ def generate_flowchart(output_dir: Path) -> None:
 
     draw_box(
         2.0,
-        9.8,
+        9.9,
         6.0,
         1.1,
         "1. Input Dataset Publik (CSV)",
-        "Sleep Health & Lifestyle (374 sampel, 13 kolom)\nTarget: None | Insomnia | Sleep Apnea",
+        "Sleep Health & Lifestyle (374 sampel, 13 kolom)\nTarget: None (0) | Insomnia (1) | Sleep Apnea (2)",
         facecolor="#E8F5E9",
         edgecolor="#2E7D32",
     )
-    draw_arrow(5.0, 9.75, 5.0, 9.15)
+    draw_arrow(5.0, 9.85, 5.0, 9.2)
 
     draw_box(
-        1.5,
-        7.8,
-        7.0,
+        1.4,
+        7.85,
+        7.2,
         1.25,
         "2. Data Cleaning & Feature Engineering",
         "Hapus Person ID • Normalisasi 'Normal Weight' -> 'Normal'\nPecah Blood Pressure -> Systolic_BP & Diastolic_BP",
         facecolor="#EAF2F8",
         edgecolor="#2C5F8A",
     )
-    draw_arrow(5.0, 7.75, 5.0, 7.15)
+    draw_arrow(5.0, 7.8, 5.0, 7.2)
 
     draw_box(
-        1.5,
-        5.8,
-        7.0,
+        1.4,
+        5.85,
+        7.2,
         1.25,
         "3. Stratified Split & Leakage-Free Preprocessing",
         "Stratified Train-Test Split (80% Train / 20% Test)\nColumnTransformer: StandardScaler (Numerik) + OneHotEncoder (Kategori)",
         facecolor="#EAF2F8",
         edgecolor="#2C5F8A",
     )
-    draw_arrow(5.0, 5.75, 5.0, 5.15)
+    draw_arrow(5.0, 5.8, 5.0, 5.2)
 
     draw_box(
-        0.8,
+        0.5,
         3.6,
-        8.4,
-        1.45,
-        "4. Pelatihan & Komparasi Multi-Model (5-Fold Stratified CV)",
-        "Machine Learning: Logistic Regression  |  Random Forest  |  SVM (RBF)\nDeep Learning Pembanding: Multi-Layer Perceptron (MLP Neural Network)",
+        9.0,
+        1.5,
+        "4. Pelatihan, Tuning & Komparasi Multi-Model (Stratified CV)",
+        "ML: Logistic Regression | Random Forest | Gradient Boosting | SVM (RBF)\nPembanding Neural Network: MLPClassifier • Hyperparameter Tuning (GridSearchCV)",
         facecolor="#FFF8E1",
         edgecolor="#B7791F",
     )
     draw_arrow(5.0, 3.55, 5.0, 2.95)
 
     draw_box(
-        1.2,
+        0.9,
         1.6,
-        7.6,
+        8.2,
         1.25,
-        "5. Evaluasi Performa & Interpretabilitas",
-        "Accuracy, Macro Precision/Recall/F1, ROC-AUC, Confusion Matrix\nAnalisis Feature Importance & Seleksi Model Terbaik",
+        "5. Evaluasi, Audit Duplikat & Studi Ablasi Fitur",
+        "Accuracy, Macro F1/Recall, ROC-AUC, Repeated CV (5x5), Confusion Matrix\nFeature Importance, Sensitivitas 374 vs 132 Profil Unik, & Ablasi Fitur",
         facecolor="#F3E8FF",
         edgecolor="#6B46C1",
     )
     draw_arrow(5.0, 1.55, 5.0, 0.95)
 
     draw_box(
-        2.3,
-        0.1,
-        5.4,
-        0.75,
-        "6. Inferensi / Simulasi Skrining Pasien",
-        "Input profil gaya hidup & klinis -> Prediksi Risiko + Probabilitas (%)",
+        1.9,
+        0.08,
+        6.2,
+        0.78,
+        "6. Simpan Model Terbaik & Antarmuka Inferensi",
+        "best_model.joblib + predict_patient() -> Siap Demo & Integrasi Web App",
         facecolor="#E6FFFA",
         edgecolor="#2C7A7B",
     )
@@ -300,7 +307,7 @@ def plot_model_comparison(summary_df: pd.DataFrame, output_dir: Path) -> None:
         value_name="Score",
     )
 
-    fig, ax = plt.subplots(figsize=(11, 5.5))
+    fig, ax = plt.subplots(figsize=(12.2, 5.8))
     sns.barplot(
         data=melted,
         x="Model",
@@ -317,14 +324,14 @@ def plot_model_comparison(summary_df: pd.DataFrame, output_dir: Path) -> None:
                 (p.get_x() + p.get_width() / 2.0, h),
                 ha="center",
                 va="bottom",
-                fontsize=8,
-                rotation=0,
+                fontsize=7.6,
             )
 
-    ax.set_ylim(0, 1.14)
+    ax.set_ylim(0, 1.15)
     ax.set_title("Perbandingan Performa Model pada Data Uji (20%)", fontweight="bold", pad=28)
     ax.set_ylabel("Skor (0.0 - 1.0)")
     ax.set_xlabel("")
+    ax.tick_params(axis="x", labelsize=9.5)
     ax.legend(
         title=None,
         loc="upper center",
@@ -342,9 +349,12 @@ def plot_confusion_matrices(
     labels: List[str],
     output_dir: Path,
 ) -> None:
-    """Plot a 2x2 grid of confusion matrices for all trained models."""
-    fig, axes = plt.subplots(2, 2, figsize=(10.5, 8.8))
-    axes_flat = axes.flatten()
+    """Plot a clean grid of confusion matrices for all trained models."""
+    n_models = len(cms)
+    ncols = 3 if n_models > 4 else 2
+    nrows = math.ceil(n_models / ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4.8 * ncols, 4.3 * nrows))
+    axes_flat = np.atleast_1d(axes).flatten()
 
     for idx, (model_name, cm) in enumerate(cms.items()):
         ax = axes_flat[idx]
@@ -362,7 +372,10 @@ def plot_confusion_matrices(
         ax.set_xlabel("Prediksi")
         ax.set_ylabel("Aktual")
 
-    fig.suptitle("Confusion Matrix per Model (Test Set)", fontsize=13, fontweight="bold", y=1.01)
+    for extra_idx in range(n_models, len(axes_flat)):
+        axes_flat[extra_idx].axis("off")
+
+    fig.suptitle("Confusion Matrix per Model (Test Set)", fontsize=13.5, fontweight="bold", y=1.01)
     plt.tight_layout()
     fig.savefig(output_dir / "confusion_matrices.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -396,17 +409,175 @@ def plot_feature_importance(rf_pipeline, output_dir: Path) -> pd.DataFrame:
     return fi_df
 
 
+def run_dedup_sensitivity(clean_df: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
+    """Compare 5-fold CV performance on full 374 rows vs 132 deduplicated profiles."""
+    dedup_df = clean_df.drop_duplicates().reset_index(drop=True)
+    datasets = [
+        ("Full Dataset (374)", clean_df),
+        ("Deduplicated Profiles (132)", dedup_df),
+    ]
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    rows: List[Dict[str, Any]] = []
+
+    for label, frame in datasets:
+        X_sub, y_sub = split_features_target(frame, encode_target=True)
+        pipes = build_model_pipelines(random_state=42)
+        for name, pipe in pipes.items():
+            res = cross_validate(
+                pipe,
+                X_sub,
+                y_sub,
+                cv=cv,
+                scoring=["accuracy", "f1_macro"],
+                n_jobs=-1,
+            )
+            rows.append(
+                {
+                    "Dataset Variant": label,
+                    "Samples": int(len(frame)),
+                    "Model": name,
+                    "CV Accuracy Mean": round(float(res["test_accuracy"].mean()), 4),
+                    "CV Accuracy Std": round(float(res["test_accuracy"].std()), 4),
+                    "CV F1-Macro Mean": round(float(res["test_f1_macro"].mean()), 4),
+                }
+            )
+
+    dedup_res = pd.DataFrame(rows)
+    dedup_res.to_csv(output_dir / "dedup_sensitivity.csv", index=False)
+
+    fig, ax = plt.subplots(figsize=(11.5, 5.4))
+    sns.barplot(
+        data=dedup_res,
+        x="Model",
+        y="CV Accuracy Mean",
+        hue="Dataset Variant",
+        palette=["#2C7FB8", "#E67E22"],
+        ax=ax,
+    )
+    for p in ax.patches:
+        h = p.get_height()
+        if h > 0:
+            ax.annotate(
+                f"{h:.3f}",
+                (p.get_x() + p.get_width() / 2.0, h),
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+            )
+    ax.set_ylim(0, 1.12)
+    ax.set_title(
+        "Uji Sensitivitas Profil Duplikat (5-Fold CV Accuracy: 374 Penuh vs 132 Unik)",
+        fontweight="bold",
+        pad=26,
+    )
+    ax.set_ylabel("5-Fold CV Accuracy")
+    ax.set_xlabel("")
+    ax.legend(
+        title=None,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.07),
+        ncol=2,
+        frameon=True,
+    )
+    plt.tight_layout()
+    fig.savefig(output_dir / "dedup_sensitivity.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return dedup_res
+
+
+def run_ablation_study(
+    clean_df: pd.DataFrame,
+    reference_model_name: str,
+    output_dir: Path,
+) -> pd.DataFrame:
+    """Measure feature-group ablation impact via 5-Fold Stratified CV."""
+    X_full, y_full = split_features_target(clean_df, encode_target=True)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+    ablation_configs = [
+        ("Semua Fitur (12)", []),
+        ("Tanpa Blood Pressure", ["Systolic_BP", "Diastolic_BP"]),
+        ("Tanpa BMI Category", ["BMI Category"]),
+        ("Tanpa Stress & Sleep", ["Stress Level", "Sleep Duration", "Quality of Sleep"]),
+        ("Tanpa Occupation", ["Occupation"]),
+        ("Tanpa Aktivitas & Langkah", ["Physical Activity Level", "Daily Steps"]),
+    ]
+
+    rows: List[Dict[str, Any]] = []
+    baseline_acc = None
+
+    for config_name, drop_cols in ablation_configs:
+        num_cols = [c for c in NUMERIC_FEATURES if c not in drop_cols]
+        cat_cols = [c for c in CATEGORICAL_FEATURES if c not in drop_cols]
+        pipe = build_model_pipelines(
+            random_state=42,
+            numeric_features=num_cols,
+            categorical_features=cat_cols,
+        )[reference_model_name]
+
+        res = cross_validate(
+            pipe,
+            X_full[num_cols + cat_cols],
+            y_full,
+            cv=cv,
+            scoring=["accuracy", "f1_macro"],
+            n_jobs=-1,
+        )
+        acc_mean = float(res["test_accuracy"].mean())
+        f1_mean = float(res["test_f1_macro"].mean())
+        if baseline_acc is None:
+            baseline_acc = acc_mean
+
+        rows.append(
+            {
+                "Configuration": config_name,
+                "Reference Model": reference_model_name,
+                "Features Used": len(num_cols) + len(cat_cols),
+                "CV Accuracy Mean": round(acc_mean, 4),
+                "CV F1-Macro Mean": round(f1_mean, 4),
+                "Delta Accuracy": round(acc_mean - baseline_acc, 4),
+            }
+        )
+
+    ablation_df = pd.DataFrame(rows)
+    ablation_df.to_csv(output_dir / "ablation_study.csv", index=False)
+
+    plot_df = ablation_df.iloc[::-1]
+    colors = ["#2E7D32" if c == "Semua Fitur (12)" else "#4C78A8" for c in plot_df["Configuration"]]
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    ax.barh(plot_df["Configuration"], plot_df["CV Accuracy Mean"], color=colors)
+    for idx, (_, r) in enumerate(plot_df.iterrows()):
+        delta_txt = "" if r["Configuration"] == "Semua Fitur (12)" else f" ({r['Delta Accuracy']:+.3f})"
+        ax.text(
+            r["CV Accuracy Mean"] + 0.006,
+            idx,
+            f"{r['CV Accuracy Mean']:.3f}{delta_txt}",
+            va="center",
+            fontsize=8.8,
+        )
+    ax.set_xlim(0, 1.08)
+    ax.set_title(
+        f"Studi Ablasi Fitur (5-Fold CV Accuracy — Model: {reference_model_name})",
+        fontweight="bold",
+    )
+    ax.set_xlabel("5-Fold CV Accuracy")
+    plt.tight_layout()
+    fig.savefig(output_dir / "ablation_study.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return ablation_df
+
+
 def run_pipeline(
     data_path: Path = DEFAULT_DATA_PATH,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     tune: bool = False,
 ) -> pd.DataFrame:
-    """Execute full preprocessing, training, cross-validation, evaluation, and saving."""
+    """Execute full preprocessing, training, repeated CV, evaluation, ablation, and saving."""
     output_dir.mkdir(parents=True, exist_ok=True)
 
     raw_df = load_raw_data(data_path)
     clean_df = clean_dataset(raw_df)
-    X, y = split_features_target(clean_df)
+    X, y = split_features_target(clean_df, encode_target=True)
 
     generate_eda_plots(clean_df, output_dir)
     generate_flowchart(output_dir)
@@ -415,6 +586,7 @@ def run_pipeline(
 
     pipelines = build_model_pipelines(random_state=42)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    rep_cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=42)
     label_names = [c for c in CLASS_ORDER if LABEL_TO_ID[c] in set(y.unique())]
     label_ids = [LABEL_TO_ID[c] for c in label_names]
 
@@ -450,11 +622,18 @@ def run_pipeline(
             scoring=["accuracy", "f1_macro"],
             n_jobs=-1,
         )
+        rep_res = cross_validate(
+            fitted_pipe,
+            X_train,
+            y_train,
+            cv=rep_cv,
+            scoring=["accuracy", "f1_macro"],
+            n_jobs=-1,
+        )
 
         y_pred = fitted_pipe.predict(X_test)
         y_proba = fitted_pipe.predict_proba(X_test)
         pipe_classes = list(fitted_pipe.classes_)
-        # Align probability columns to label_ids order for roc_auc_score
         col_indices = [pipe_classes.index(c) for c in label_ids]
         y_proba_aligned = y_proba[:, col_indices]
 
@@ -490,7 +669,8 @@ def run_pipeline(
                 "Model": name,
                 "CV Accuracy Mean": round(float(cv_res["test_accuracy"].mean()), 4),
                 "CV Accuracy Std": round(float(cv_res["test_accuracy"].std()), 4),
-                "CV F1-Macro Mean": round(float(cv_res["test_f1_macro"].mean()), 4),
+                "Rep-CV Accuracy Mean": round(float(rep_res["test_accuracy"].mean()), 4),
+                "Rep-CV Accuracy Std": round(float(rep_res["test_accuracy"].std()), 4),
                 "Test Accuracy": round(float(acc), 4),
                 "Macro Precision": round(float(prec_macro), 4),
                 "Macro Recall": round(float(rec_macro), 4),
@@ -525,6 +705,13 @@ def run_pipeline(
     if best_model_pipe is not None:
         joblib.dump(best_model_pipe, output_dir / "best_model.joblib")
 
+    dedup_df = run_dedup_sensitivity(clean_df, output_dir)
+    ablation_df = run_ablation_study(
+        clean_df,
+        reference_model_name=best_model_name or "Random Forest",
+        output_dir=output_dir,
+    )
+
     metadata = {
         "dataset_rows": int(len(clean_df)),
         "unique_feature_profiles": int(clean_df.drop_duplicates().shape[0]),
@@ -533,8 +720,10 @@ def run_pipeline(
         "class_distribution": clean_df["Sleep Disorder"].value_counts().to_dict(),
         "tuning_enabled": tune,
         "best_model": best_model_name,
-        "summary": rows,
+        "summary": summary_df.to_dict(orient="records"),
         "top_features_rf": top_features,
+        "dedup_sensitivity": dedup_df.to_dict(orient="records"),
+        "ablation_study": ablation_df.to_dict(orient="records"),
         "detailed_reports": detailed_reports,
     }
     with open(output_dir / "metrics_summary.json", "w", encoding="utf-8") as f:
@@ -550,7 +739,7 @@ def main() -> None:
     parser.add_argument(
         "--tune",
         action="store_true",
-        help="Run GridSearchCV hyperparameter tuning (recommended for high-spec testing machines).",
+        help="Run GridSearchCV hyperparameter tuning + Repeated Stratified CV.",
     )
     args = parser.parse_args()
 

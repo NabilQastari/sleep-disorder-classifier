@@ -8,156 +8,313 @@
     "Sleep Apnea": 78,
     "Insomnia": 77
   },
-  "tuning_enabled": false,
+  "tuning_enabled": true,
   "best_model": "Random Forest",
   "summary": [
     {
-      "Model": "Logistic Regression",
-      "CV Accuracy Mean": 0.9063,
-      "CV Accuracy Std": 0.0135,
-      "CV F1-Macro Mean": 0.8893,
-      "Test Accuracy": 0.8933,
-      "Macro Precision": 0.8683,
-      "Macro Recall": 0.8822,
-      "Macro F1": 0.8663,
-      "Weighted F1": 0.8986,
-      "ROC-AUC (OvR)": 0.949
-    },
-    {
       "Model": "Random Forest",
-      "CV Accuracy Mean": 0.8897,
-      "CV Accuracy Std": 0.0307,
-      "CV F1-Macro Mean": 0.863,
+      "CV Accuracy Mean": 0.9132,
+      "CV Accuracy Std": 0.0264,
+      "Rep-CV Accuracy Mean": 0.9091,
+      "Rep-CV Accuracy Std": 0.0254,
       "Test Accuracy": 0.9333,
       "Macro Precision": 0.9042,
       "Macro Recall": 0.9049,
       "Macro F1": 0.9009,
       "Weighted F1": 0.9342,
-      "ROC-AUC (OvR)": 0.9405
+      "ROC-AUC (OvR)": 0.9403
     },
     {
       "Model": "SVM (RBF)",
-      "CV Accuracy Mean": 0.8997,
-      "CV Accuracy Std": 0.0146,
-      "CV F1-Macro Mean": 0.8769,
+      "CV Accuracy Mean": 0.9065,
+      "CV Accuracy Std": 0.0288,
+      "Rep-CV Accuracy Mean": 0.911,
+      "Rep-CV Accuracy Std": 0.0282,
+      "Test Accuracy": 0.92,
+      "Macro Precision": 0.891,
+      "Macro Recall": 0.8973,
+      "Macro F1": 0.8891,
+      "Weighted F1": 0.9222,
+      "ROC-AUC (OvR)": 0.956
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV Accuracy Mean": 0.9097,
+      "CV Accuracy Std": 0.0136,
+      "Rep-CV Accuracy Mean": 0.9137,
+      "Rep-CV Accuracy Std": 0.0275,
       "Test Accuracy": 0.9067,
-      "Macro Precision": 0.877,
-      "Macro Recall": 0.8751,
-      "Macro F1": 0.8675,
-      "Weighted F1": 0.909,
-      "ROC-AUC (OvR)": 0.9575
+      "Macro Precision": 0.8591,
+      "Macro Recall": 0.8779,
+      "Macro F1": 0.8678,
+      "Weighted F1": 0.9088,
+      "ROC-AUC (OvR)": 0.9528
+    },
+    {
+      "Model": "Gradient Boosting",
+      "CV Accuracy Mean": 0.9132,
+      "CV Accuracy Std": 0.0242,
+      "Rep-CV Accuracy Mean": 0.9091,
+      "Rep-CV Accuracy Std": 0.025,
+      "Test Accuracy": 0.9067,
+      "Macro Precision": 0.8549,
+      "Macro Recall": 0.8633,
+      "Macro F1": 0.8588,
+      "Weighted F1": 0.908,
+      "ROC-AUC (OvR)": 0.9463
     },
     {
       "Model": "MLP Neural Network",
-      "CV Accuracy Mean": 0.8563,
-      "CV Accuracy Std": 0.0399,
-      "CV F1-Macro Mean": 0.8294,
-      "Test Accuracy": 0.88,
-      "Macro Precision": 0.842,
-      "Macro Recall": 0.8481,
-      "Macro F1": 0.8437,
-      "Weighted F1": 0.8819,
-      "ROC-AUC (OvR)": 0.9045
+      "CV Accuracy Mean": 0.8931,
+      "CV Accuracy Std": 0.0246,
+      "Rep-CV Accuracy Mean": 0.8923,
+      "Rep-CV Accuracy Std": 0.0306,
+      "Test Accuracy": 0.8667,
+      "Macro Precision": 0.8343,
+      "Macro Recall": 0.8524,
+      "Macro F1": 0.8346,
+      "Weighted F1": 0.8703,
+      "ROC-AUC (OvR)": 0.9486
     }
   ],
   "top_features_rf": [
     {
       "Feature": "BMI Category_Normal",
-      "Importance": 0.14469574807997657
+      "Importance": 0.14982532284630834
     },
     {
       "Feature": "Systolic_BP",
-      "Importance": 0.13967750314355898
+      "Importance": 0.12853016594164218
     },
     {
       "Feature": "Diastolic_BP",
-      "Importance": 0.11374997205840208
-    },
-    {
-      "Feature": "Age",
-      "Importance": 0.09596307323831048
-    },
-    {
-      "Feature": "Sleep Duration",
-      "Importance": 0.09471830911496004
+      "Importance": 0.12278403582828813
     },
     {
       "Feature": "BMI Category_Overweight",
-      "Importance": 0.0759164257136978
+      "Importance": 0.09840822736448102
     },
     {
-      "Feature": "Physical Activity Level",
-      "Importance": 0.05710584635423024
+      "Feature": "Age",
+      "Importance": 0.08084957963290046
+    },
+    {
+      "Feature": "Sleep Duration",
+      "Importance": 0.06765204643990085
     },
     {
       "Feature": "Occupation_Nurse",
-      "Importance": 0.055054929907483986
+      "Importance": 0.06749900136510092
+    },
+    {
+      "Feature": "Physical Activity Level",
+      "Importance": 0.054342009121998554
     },
     {
       "Feature": "Daily Steps",
-      "Importance": 0.042901748569392
+      "Importance": 0.050508794395566915
     },
     {
       "Feature": "Heart Rate",
-      "Importance": 0.04084998761183405
+      "Importance": 0.04534126134768877
+    }
+  ],
+  "dedup_sensitivity": [
+    {
+      "Dataset Variant": "Full Dataset (374)",
+      "Samples": 374,
+      "Model": "Logistic Regression",
+      "CV Accuracy Mean": 0.909,
+      "CV Accuracy Std": 0.0409,
+      "CV F1-Macro Mean": 0.8881
+    },
+    {
+      "Dataset Variant": "Full Dataset (374)",
+      "Samples": 374,
+      "Model": "Random Forest",
+      "CV Accuracy Mean": 0.909,
+      "CV Accuracy Std": 0.0286,
+      "CV F1-Macro Mean": 0.8842
+    },
+    {
+      "Dataset Variant": "Full Dataset (374)",
+      "Samples": 374,
+      "Model": "Gradient Boosting",
+      "CV Accuracy Mean": 0.9145,
+      "CV Accuracy Std": 0.0298,
+      "CV F1-Macro Mean": 0.8899
+    },
+    {
+      "Dataset Variant": "Full Dataset (374)",
+      "Samples": 374,
+      "Model": "SVM (RBF)",
+      "CV Accuracy Mean": 0.9118,
+      "CV Accuracy Std": 0.0382,
+      "CV F1-Macro Mean": 0.8852
+    },
+    {
+      "Dataset Variant": "Full Dataset (374)",
+      "Samples": 374,
+      "Model": "MLP Neural Network",
+      "CV Accuracy Mean": 0.885,
+      "CV Accuracy Std": 0.0426,
+      "CV F1-Macro Mean": 0.8588
+    },
+    {
+      "Dataset Variant": "Deduplicated Profiles (132)",
+      "Samples": 132,
+      "Model": "Logistic Regression",
+      "CV Accuracy Mean": 0.7188,
+      "CV Accuracy Std": 0.1301,
+      "CV F1-Macro Mean": 0.635
+    },
+    {
+      "Dataset Variant": "Deduplicated Profiles (132)",
+      "Samples": 132,
+      "Model": "Random Forest",
+      "CV Accuracy Mean": 0.614,
+      "CV Accuracy Std": 0.0801,
+      "CV F1-Macro Mean": 0.5153
+    },
+    {
+      "Dataset Variant": "Deduplicated Profiles (132)",
+      "Samples": 132,
+      "Model": "Gradient Boosting",
+      "CV Accuracy Mean": 0.6142,
+      "CV Accuracy Std": 0.0821,
+      "CV F1-Macro Mean": 0.5219
+    },
+    {
+      "Dataset Variant": "Deduplicated Profiles (132)",
+      "Samples": 132,
+      "Model": "SVM (RBF)",
+      "CV Accuracy Mean": 0.7031,
+      "CV Accuracy Std": 0.1292,
+      "CV F1-Macro Mean": 0.6118
+    },
+    {
+      "Dataset Variant": "Deduplicated Profiles (132)",
+      "Samples": 132,
+      "Model": "MLP Neural Network",
+      "CV Accuracy Mean": 0.5989,
+      "CV Accuracy Std": 0.0908,
+      "CV F1-Macro Mean": 0.4698
+    }
+  ],
+  "ablation_study": [
+    {
+      "Configuration": "Semua Fitur (12)",
+      "Reference Model": "Random Forest",
+      "Features Used": 12,
+      "CV Accuracy Mean": 0.909,
+      "CV F1-Macro Mean": 0.8842,
+      "Delta Accuracy": 0.0
+    },
+    {
+      "Configuration": "Tanpa Blood Pressure",
+      "Reference Model": "Random Forest",
+      "Features Used": 10,
+      "CV Accuracy Mean": 0.9091,
+      "CV F1-Macro Mean": 0.8873,
+      "Delta Accuracy": 0.0
+    },
+    {
+      "Configuration": "Tanpa BMI Category",
+      "Reference Model": "Random Forest",
+      "Features Used": 11,
+      "CV Accuracy Mean": 0.9198,
+      "CV F1-Macro Mean": 0.8984,
+      "Delta Accuracy": 0.0108
+    },
+    {
+      "Configuration": "Tanpa Stress & Sleep",
+      "Reference Model": "Random Forest",
+      "Features Used": 9,
+      "CV Accuracy Mean": 0.9117,
+      "CV F1-Macro Mean": 0.889,
+      "Delta Accuracy": 0.0027
+    },
+    {
+      "Configuration": "Tanpa Occupation",
+      "Reference Model": "Random Forest",
+      "Features Used": 11,
+      "CV Accuracy Mean": 0.9145,
+      "CV F1-Macro Mean": 0.8899,
+      "Delta Accuracy": 0.0054
+    },
+    {
+      "Configuration": "Tanpa Aktivitas & Langkah",
+      "Reference Model": "Random Forest",
+      "Features Used": 10,
+      "CV Accuracy Mean": 0.9198,
+      "CV F1-Macro Mean": 0.8984,
+      "Delta Accuracy": 0.0108
     }
   ],
   "detailed_reports": {
     "Logistic Regression": {
-      "best_params": {},
+      "best_params": {
+        "classifier__C": 5.0,
+        "classifier__class_weight": null
+      },
       "classification_report": {
         "None": {
           "precision": 1.0,
-          "recall": 0.9090909090909091,
-          "f1-score": 0.9523809523809523,
+          "recall": 0.9545454545454546,
+          "f1-score": 0.9767441860465116,
           "support": 44.0
         },
         "Insomnia": {
-          "precision": 0.9230769230769231,
-          "recall": 0.8,
-          "f1-score": 0.8571428571428571,
+          "precision": 0.8125,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.8387096774193549,
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.6818181818181818,
-          "recall": 0.9375,
-          "f1-score": 0.7894736842105263,
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1-score": 0.7878787878787878,
           "support": 16.0
         },
-        "accuracy": 0.8933333333333333,
+        "accuracy": 0.9066666666666666,
         "macro avg": {
-          "precision": 0.8682983682983684,
-          "recall": 0.8821969696969697,
-          "f1-score": 0.8663324979114453,
+          "precision": 0.8590686274509803,
+          "recall": 0.8779040404040405,
+          "f1-score": 0.8677775504482182,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.9167365967365968,
-          "recall": 0.8933333333333333,
-          "f1-score": 0.8985797827903091,
+          "precision": 0.9123039215686274,
+          "recall": 0.9066666666666666,
+          "f1-score": 0.9088459993786326,
           "support": 75.0
         }
       },
       "confusion_matrix": [
         [
-          40,
+          42,
           0,
-          4
+          2
         ],
         [
           0,
-          12,
-          3
+          13,
+          2
         ],
         [
           0,
-          1,
-          15
+          3,
+          13
         ]
       ]
     },
     "Random Forest": {
-      "best_params": {},
+      "best_params": {
+        "classifier__class_weight": null,
+        "classifier__max_depth": 6,
+        "classifier__min_samples_split": 5,
+        "classifier__n_estimators": 400
+      },
       "classification_report": {
         "None": {
           "precision": 1.0,
@@ -209,8 +366,70 @@
         ]
       ]
     },
+    "Gradient Boosting": {
+      "best_params": {
+        "classifier__learning_rate": 0.03,
+        "classifier__max_depth": 3,
+        "classifier__n_estimators": 100,
+        "classifier__subsample": 0.8
+      },
+      "classification_report": {
+        "None": {
+          "precision": 1.0,
+          "recall": 0.9772727272727273,
+          "f1-score": 0.9885057471264368,
+          "support": 44.0
+        },
+        "Insomnia": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 15.0
+        },
+        "Sleep Apnea": {
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1-score": 0.7878787878787878,
+          "support": 16.0
+        },
+        "accuracy": 0.9066666666666666,
+        "macro avg": {
+          "precision": 0.8549019607843137,
+          "recall": 0.8632575757575758,
+          "f1-score": 0.8587948450017416,
+          "support": 75.0
+        },
+        "weighted avg": {
+          "precision": 0.9098039215686274,
+          "recall": 0.9066666666666666,
+          "f1-score": 0.9080041797283176,
+          "support": 75.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          0,
+          1
+        ],
+        [
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          3,
+          13
+        ]
+      ]
+    },
     "SVM (RBF)": {
-      "best_params": {},
+      "best_params": {
+        "classifier__C": 5.0,
+        "classifier__class_weight": "balanced",
+        "classifier__gamma": 0.05
+      },
       "classification_report": {
         "None": {
           "precision": 1.0,
@@ -219,28 +438,28 @@
           "support": 44.0
         },
         "Insomnia": {
-          "precision": 0.9166666666666666,
-          "recall": 0.7333333333333333,
-          "f1-score": 0.8148148148148148,
+          "precision": 0.9230769230769231,
+          "recall": 0.8,
+          "f1-score": 0.8571428571428571,
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.7142857142857143,
+          "precision": 0.75,
           "recall": 0.9375,
-          "f1-score": 0.8108108108108109,
+          "f1-score": 0.8333333333333334,
           "support": 16.0
         },
-        "accuracy": 0.9066666666666666,
+        "accuracy": 0.92,
         "macro avg": {
-          "precision": 0.876984126984127,
-          "recall": 0.8751262626262627,
-          "f1-score": 0.8674566038907124,
+          "precision": 0.8910256410256411,
+          "recall": 0.897348484848485,
+          "f1-score": 0.8890734588409007,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.9223809523809524,
-          "recall": 0.9066666666666666,
-          "f1-score": 0.9089591917498894,
+          "precision": 0.9312820512820512,
+          "recall": 0.92,
+          "f1-score": 0.9222296050203026,
           "support": 75.0
         }
       },
@@ -252,8 +471,8 @@
         ],
         [
           0,
-          11,
-          4
+          12,
+          3
         ],
         [
           0,
@@ -263,55 +482,62 @@
       ]
     },
     "MLP Neural Network": {
-      "best_params": {},
+      "best_params": {
+        "classifier__alpha": 0.0001,
+        "classifier__hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "classifier__learning_rate_init": 0.005
+      },
       "classification_report": {
         "None": {
-          "precision": 0.9534883720930233,
-          "recall": 0.9318181818181818,
-          "f1-score": 0.9425287356321839,
+          "precision": 0.975,
+          "recall": 0.8863636363636364,
+          "f1-score": 0.9285714285714286,
           "support": 44.0
         },
         "Insomnia": {
-          "precision": 0.7058823529411765,
-          "recall": 0.8,
-          "f1-score": 0.75,
+          "precision": 0.8461538461538461,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.7857142857142857,
           "support": 15.0
         },
         "Sleep Apnea": {
-          "precision": 0.8666666666666667,
-          "recall": 0.8125,
-          "f1-score": 0.8387096774193549,
+          "precision": 0.6818181818181818,
+          "recall": 0.9375,
+          "f1-score": 0.7894736842105263,
           "support": 16.0
         },
-        "accuracy": 0.88,
+        "accuracy": 0.8666666666666667,
         "macro avg": {
-          "precision": 0.8420124639002888,
-          "recall": 0.8481060606060606,
-          "f1-score": 0.8437461376838463,
+          "precision": 0.8343240093240093,
+          "recall": 0.8523989898989899,
+          "f1-score": 0.8345864661654137,
           "support": 75.0
         },
         "weighted avg": {
-          "precision": 0.8854452044383644,
-          "recall": 0.88,
-          "f1-score": 0.881874922753677,
+          "precision": 0.8866853146853148,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.8703258145363408,
           "support": 75.0
         }
       },
       "confusion_matrix": [
         [
-          41,
-          2,
-          1
+          39,
+          1,
+          4
         ],
         [
-          2,
-          12,
-          1
+          1,
+          11,
+          3
         ],
         [
           0,
-          3,
-          13
+          1,
+          15
         ]
       ]
     }

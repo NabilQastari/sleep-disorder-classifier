@@ -1,0 +1,11 @@
+Dataset Variant,Samples,Model,CV Accuracy Mean,CV Accuracy Std,CV F1-Macro Mean
+Full Dataset (374),374,Logistic Regression,0.909,0.0409,0.8881
+Full Dataset (374),374,Random Forest,0.909,0.0286,0.8842
+Full Dataset (374),374,Gradient Boosting,0.9145,0.0298,0.8899
+Full Dataset (374),374,SVM (RBF),0.9118,0.0382,0.8852
+Full Dataset (374),374,MLP Neural Network,0.885,0.0426,0.8588
+Deduplicated Profiles (132),132,Logistic Regression,0.7188,0.1301,0.635
+Deduplicated Profiles (132),132,Random Forest,0.614,0.0801,0.5153
+Deduplicated Profiles (132),132,Gradient Boosting,0.6142,0.0821,0.5219
+Deduplicated Profiles (132),132,SVM (RBF),0.7031,0.1292,0.6118
+Deduplicated Profiles (132),132,MLP Neural Network,0.5989,0.0908,0.4698

@@ -1,0 +1,122 @@
+[
+  {
+    "case_name": "Profil Sehat (Software Engineer Muda)",
+    "input": {
+      "Gender": "Male",
+      "Age": 30,
+      "Occupation": "Software Engineer",
+      "Sleep Duration": 7.6,
+      "Quality of Sleep": 8,
+      "Physical Activity Level": 65,
+      "Stress Level": 4,
+      "BMI Category": "Normal",
+      "Blood Pressure": "120/80",
+      "Heart Rate": 68,
+      "Daily Steps": 8500
+    },
+    "prediction": {
+      "predicted_class": "None",
+      "probabilities_pct": {
+        "None": 96.09,
+        "Insomnia": 1.56,
+        "Sleep Apnea": 2.36
+      }
+    }
+  },
+  {
+    "case_name": "Risiko Sleep Apnea (Perawat Overweight + Hipertensi)",
+    "input": {
+      "Gender": "Female",
+      "Age": 45,
+      "Occupation": "Nurse",
+      "Sleep Duration": 5.9,
+      "Quality of Sleep": 5,
+      "Physical Activity Level": 40,
+      "Stress Level": 8,
+      "BMI Category": "Overweight",
+      "Blood Pressure": "140/92",
+      "Heart Rate": 82,
+      "Daily Steps": 4800
+    },
+    "prediction": {
+      "predicted_class": "Sleep Apnea",
+      "probabilities_pct": {
+        "None": 3.9,
+        "Insomnia": 29.35,
+        "Sleep Apnea": 66.75
+      }
+    }
+  },
+  {
+    "case_name": "Risiko Insomnia (Salesperson Stres Tinggi + Tidur Singkat)",
+    "input": {
+      "Gender": "Male",
+      "Age": 43,
+      "Occupation": "Salesperson",
+      "Sleep Duration": 6.3,
+      "Quality of Sleep": 6,
+      "Physical Activity Level": 45,
+      "Stress Level": 7,
+      "BMI Category": "Overweight",
+      "Blood Pressure": "130/85",
+      "Heart Rate": 72,
+      "Daily Steps": 6000
+    },
+    "prediction": {
+      "predicted_class": "Insomnia",
+      "probabilities_pct": {
+        "None": 2.92,
+        "Insomnia": 96.89,
+        "Sleep Apnea": 0.19
+      }
+    }
+  },
+  {
+    "case_name": "Risiko Insomnia (Guru Jam Tidur Pendek)",
+    "input": {
+      "Gender": "Female",
+      "Age": 44,
+      "Occupation": "Teacher",
+      "Sleep Duration": 6.5,
+      "Quality of Sleep": 6,
+      "Physical Activity Level": 45,
+      "Stress Level": 7,
+      "BMI Category": "Overweight",
+      "Blood Pressure": "135/90",
+      "Heart Rate": 74,
+      "Daily Steps": 5500
+    },
+    "prediction": {
+      "predicted_class": "Insomnia",
+      "probabilities_pct": {
+        "None": 6.16,
+        "Insomnia": 73.96,
+        "Sleep Apnea": 19.88
+      }
+    }
+  },
+  {
+    "case_name": "Profil Aktif Optimal (Dokter Gaya Hidup Seimbang)",
+    "input": {
+      "Gender": "Female",
+      "Age": 34,
+      "Occupation": "Doctor",
+      "Sleep Duration": 7.8,
+      "Quality of Sleep": 8,
+      "Physical Activity Level": 75,
+      "Stress Level": 4,
+      "BMI Category": "Normal",
+      "Blood Pressure": "118/76",
+      "Heart Rate": 66,
+      "Daily Steps": 9200
+    },
+    "prediction": {
+      "predicted_class": "None",
+      "probabilities_pct": {
+        "None": 95.02,
+        "Insomnia": 1.8,
+        "Sleep Apnea": 3.18
+      }
+    }
+  }
+]

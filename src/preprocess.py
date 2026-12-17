@@ -72,17 +72,26 @@ def split_features_target(
     return X, y
 
 
-def build_preprocessor() -> ColumnTransformer:
+def build_preprocessor(
+    numeric_features: list[str] | None = None,
+    categorical_features: list[str] | None = None,
+) -> ColumnTransformer:
     """Create leakage-free preprocessing ColumnTransformer."""
-    return ColumnTransformer(
-        transformers=[
-            ("num", StandardScaler(), NUMERIC_FEATURES),
+    num_cols = NUMERIC_FEATURES if numeric_features is None else numeric_features
+    cat_cols = CATEGORICAL_FEATURES if categorical_features is None else categorical_features
+    transformers = []
+    if num_cols:
+        transformers.append(("num", StandardScaler(), num_cols))
+    if cat_cols:
+        transformers.append(
             (
                 "cat",
                 OneHotEncoder(handle_unknown="ignore", sparse_output=False),
-                CATEGORICAL_FEATURES,
-            ),
-        ],
+                cat_cols,
+            )
+        )
+    return ColumnTransformer(
+        transformers=transformers,
         remainder="drop",
     )
 
