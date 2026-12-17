@@ -67,6 +67,7 @@ sleep-disorder-classifier/
 │   ├── predict.py
 │   ├── preprocess.py
 │   └── train_and_evaluate.py
+├── app.py
 ├── requirements.txt
 └── README.md
 ```
@@ -81,4 +82,7 @@ python src/train_and_evaluate.py --tune
 
 # Run 5 preset patient screening scenarios & export demo_predictions.json
 python src/predict.py
+
+# Launch the interactive clinical screening web application
+streamlit run app.py
 ```
