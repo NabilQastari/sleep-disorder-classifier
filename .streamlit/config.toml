@@ -1,0 +1,31 @@
+[theme]
+base = "light"
+primaryColor = "#111111"
+backgroundColor = "#ECECE8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111111"
+linkColor = "#111111"
+borderColor = "#111111"
+codeBackgroundColor = "#DCDCD8"
+codeTextColor = "#111111"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "none"
+buttonRadius = "none"
+linkUnderline = false
+
+font = "'Space Mono':https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+headingFont = "'Archivo Black':https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+codeFont = "'Space Mono':https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+
+baseFontSize = 14
+codeFontSize = "13px"
+headingFontSizes = ["36px", "26px", "20px", "16px", "14px", "12px"]
+headingFontWeights = [400, 400, 400, 700, 700, 700]
+
+dataframeBorderColor = "#111111"
+dataframeHeaderBackgroundColor = "#111111"
+dataframeHeaderTextColor = "#FFFFFF"
+
+[server]
+headless = true
