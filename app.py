@@ -1620,8 +1620,8 @@ def render_insights_tab() -> None:
                         "</div>"
                     )
 
-            st.dataframe(
-                metrics_df.style.format(
+            try:
+                table_data = metrics_df.style.format(
                     {
                         "CV Accuracy Mean": "{:.4f}",
                         "CV Accuracy Std": "{:.4f}",
@@ -1643,7 +1643,12 @@ def render_insights_tab() -> None:
                         "ROC-AUC (OvR)",
                     ],
                     color="#D4FF00",
-                ),
+                )
+            except (AttributeError, ImportError):
+                table_data = metrics_df.round(4)
+
+            st.dataframe(
+                table_data,
                 hide_index=True,
                 width="stretch",
             )
